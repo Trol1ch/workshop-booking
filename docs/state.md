@@ -1,16 +1,24 @@
-| Variable    | Type                        | Purpose                                                                  | Who can change it                                                                                                                 |
+# Contract State & Invariants — WorkshopBooking
 
-| ----------- | --------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------                              |
+## Assignment Parameters
+- Student ID: `240119` (`n = 19`)
+- `capacity`: `11`
+- `unitPrice`: `4`
+- `totalBooked`: `0` (initial)
 
-| capacity    | uint256                     | Maximum number of places at the workshop                                 | No one, the value is set once when the contract is created                                                                        |
+## Storage Layout
+- `capacity` (`uint256`): maximum bookable seats.
+- `unitPrice` (`uint256`): credit cost per seat.
+- `totalBooked` (`uint256`): currently active booked seats across all students.
+- `credits` (`mapping(address => uint256)`): available credit balance per student.
+- `seats` (`mapping(address => uint256)`): active seats booked per student.
 
-| unitPrice   | uint256	                    | Price in credits of one seat                                             | No one, the value is set once in the constructor and there is no setter. It is a regular storage variable, so every read costs gas|
+## Invariants
+1. `totalBooked <= capacity` and `availableSeats() == capacity - totalBooked`.
+2. `credits[address(0)]` is never granted via `grantCredits`.
+3. `book(quantity)` and `cancel(quantity)` revert when `quantity == 0`.
+4. `cancel(quantity)` refunds `quantity * unitPrice` and never exceeds `seats[msg.sender]`.
 
-| totalBooked | uint256                     | Total number of seats booked by all students                             | Nobody directly; it changes only inside book (increases) and cancel (decreases), called by students                               |
-
-| credits     | mapping(address => uint256) | Credit balance of each student                                           | The owner adds credits through grantCredits; book and cancel change them when called by that student                              |
-
-| seats       | mapping(address => uint256) | Number of seats booked by each student                                   | Only the student themselves, through book and cancel, for their own address (msg.sender)                                          |
-
-| owner       | address                     | Administrator of the contract, the only one allowed to call grantCredits | The current owner, through transferOwnership or renounceOwnership (Ownable from OpenZeppelin)                                     |
-
+## Commits
+- `c1050a5`: Complete WorkshopBooking contract with BookingMath, events, book, and cancel
+- `5c50b3a`: Add T1-T10 unit tests for WorkshopBooking
