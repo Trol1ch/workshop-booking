@@ -49,6 +49,7 @@ await assert.rejects(() =>
       ])
     );
     await assert.rejects(() => contract.write.grantCredits([studentA.account.address, 0n]));
+assert.equal(await contract.read.credits([studentA.account.address]), 0n);
   });
 
   it("T6: books seats, deducts credits, updates availableSeats", async () => {
