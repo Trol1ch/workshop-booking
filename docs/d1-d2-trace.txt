@@ -1,0 +1,19 @@
+chainId=31337
+owner=0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+studentA=0x70997970c51812dc3a010c7d01b50e0d17dc79c8
+capacity=11 unitPrice=4
+D1_BASE_DEPLOY address=0x5fbdb2315678afecb367f032d93f642f64180aa3 tx=0xbcfff18f03dd9b4d22ce8141b401d3c1b1c92922d3b9da5d319127e2e32ea257 gasUsed=976673
+  EVENT OwnershipTransferred {"previousOwner":"0x0000000000000000000000000000000000000000","newOwner":"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"}
+  owner()=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+  STATE creditsA=0 seatsA=0 totalBooked=0 availableSeats=11
+D1_GRANT tx=0xbb46820e114f5c161230a3d1c490987a0cce776c7fc388815bb11ea50a52beee gasUsed=48588 creditsA=12
+  EVENT CreditsGranted {"student":"0x70997970C51812dc3A010C7d01b50e0d17dc79C8","amount":"12"}
+  STATE creditsA=12 seatsA=0 totalBooked=0 availableSeats=11
+D1_BOOK_2 tx=0x32f6ffbedf376bcb6429a5a1aa46e3796181b249dbff2c871af581836405654c gasUsed=78649 seatsA=2 totalBooked=2 avail=9 creditsA=4
+  EVENT SeatsBooked {"student":"0x70997970C51812dc3A010C7d01b50e0d17dc79C8","quantity":"2","totalCost":"8"}
+  STATE creditsA=4 seatsA=2 totalBooked=2 availableSeats=9
+D1_CANCEL_1 tx=0xe5e5c62d78183c4b77434ba43ef6071e1a85b8eb9f429f0f48eff429a5201be1 gasUsed=42026 seatsA=1 totalBooked=1 avail=10 creditsA=8
+  EVENT SeatsCancelled {"student":"0x70997970C51812dc3A010C7d01b50e0d17dc79C8","quantity":"1","refund":"4"}
+  STATE creditsA=8 seatsA=1 totalBooked=1 availableSeats=10
+D2_BASE_DEPLOY gasUsed=976673 BASE_BOOK_1 gasUsed=78649
+D2_IMM_DEPLOY  gasUsed=973336 IMM_BOOK_1  gasUsed=76549
