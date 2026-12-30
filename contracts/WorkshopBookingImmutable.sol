@@ -4,8 +4,8 @@ pragma solidity ^0.8.28;
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
 library BookingMathImmutable {
-    function totalCost(uint256 quantity, uint256 unitPrice) internal pure returns (uint256) {
-        return quantity * unitPrice;
+    function cost(uint256 quantity, uint256 price) internal pure returns (uint256) {
+        return quantity * price;
     }
 }
 
@@ -20,7 +20,7 @@ contract WorkshopBookingImmutable is Ownable {
     mapping(address => uint256) public seats;
 
     event CreditsGranted(address indexed student, uint256 amount);
-    event SeatsBooked(address indexed student, uint256 quantity, uint256 cost);
+    event SeatsBooked(address indexed student, uint256 quantity, uint256 totalCost);
     event SeatsCancelled(address indexed student, uint256 quantity, uint256 refund);
 
     modifier positiveQuantity(uint256 quantity) {
@@ -48,7 +48,7 @@ contract WorkshopBookingImmutable is Ownable {
 
     function book(uint256 quantity) external positiveQuantity(quantity) {
         require(quantity <= availableSeats(), "not enough seats");
-        uint256 cost = quantity.totalCost(unitPrice);
+        uint256 cost = quantity.cost(unitPrice);
         require(credits[msg.sender] >= cost, "insufficient credits");
 
         credits[msg.sender] -= cost;
@@ -60,7 +60,7 @@ contract WorkshopBookingImmutable is Ownable {
 
     function cancel(uint256 quantity) external positiveQuantity(quantity) {
         require(seats[msg.sender] >= quantity, "not enough booked seats");
-        uint256 refund = quantity.totalCost(unitPrice);
+        uint256 refund = quantity.cost(unitPrice);
 
         seats[msg.sender] -= quantity;
         totalBooked -= quantity;
