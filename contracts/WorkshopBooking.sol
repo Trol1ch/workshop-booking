@@ -2,13 +2,7 @@
 pragma solidity ^0.8.28;
 
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
-
-library BookingMath {
-    function cost(uint256 quantity, uint256 price) internal pure returns (uint256)  
- {
-        return quantity * price;
-    }
-}
+import {BookingMath} from "./BookingMath.sol";
 
 contract WorkshopBooking is Ownable {
     using BookingMath for uint256;

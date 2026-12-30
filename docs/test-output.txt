@@ -1,4 +1,5 @@
-No contracts to compile
+
+Compiled 3 Solidity files with solc 0.8.39 (evm target: osaka)
 
 Running Solidity tests
 
@@ -6,7 +7,7 @@ Running Solidity tests
 Running node:test tests
 
   WorkshopBooking T1-T10
-    ✔ T1: constructor sets state and rejects zero values (1996ms)
+    ✔ T1: constructor sets state and rejects zero values (2086ms)
     ✔ T2: owner grants credits and CreditsGranted is emitted
     ✔ T3: rejects grant from non-owner, to zero address and of zero amount
     ✔ T4: first booking updates state and emits SeatsBooked
@@ -41,6 +42,7 @@ Saved html report to C:\Users\Sagadiyev Muslim\Desktop\workshop-booking\coverage
 ╟────────────────────────────────────────┬────────┬─────────────┬─────────────────╢
 ║ File Path                              │ Line % │ Statement % │ Uncovered Lines ║
 ╟────────────────────────────────────────┼────────┼─────────────┼─────────────────╢
+║ contracts\BookingMath.sol              │ 100.00 │ 100.00      │ -               ║
 ║ contracts\WorkshopBooking.sol          │ 100.00 │ 100.00      │ -               ║
 ║ contracts\WorkshopBookingImmutable.sol │ 100.00 │ 100.00      │ -               ║
 ╟────────────────────────────────────────┼────────┼─────────────┼─────────────────╢

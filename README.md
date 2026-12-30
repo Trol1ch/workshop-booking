@@ -20,7 +20,8 @@ The script writes its trace to `docs/d1-d2-trace.txt`. Only local test accounts 
 
 ## Layout
 
-- `contracts/WorkshopBooking.sol` - baseline contract and `BookingMath`
+- `contracts/WorkshopBooking.sol` - baseline contract
+- `contracts/BookingMath.sol` - library with `cost(quantity, price)`, used by both versions
 - `contracts/WorkshopBookingImmutable.sol` - same behaviour, `unitPrice` is `immutable`
 - `test/WorkshopBooking.ts` - T1-T10, run against both contracts
 - `scripts/deploy-and-gas.ts` - deployment, interaction trace and gas measurement

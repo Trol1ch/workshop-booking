@@ -14,3 +14,4 @@
 | 30.12 | 0815580, 9681b0e, 883b18a | Regrouped tests to the T1-T3 scenarios, added checks | Tests did not follow the assignment table |
 | 30.12 | a6db02a | Full T1-T10 for both versions, coverage output | Missing scenarios, events and unchanged-state checks |
 | 30.12 | abc3953 | Event logs and state after every operation | Required by D1 |
+| 30.12 | final | `BookingMath` moved to `contracts/BookingMath.sol`, shared by both versions; report updated | The assignment asks for separate source files; tests rerun (20 passing), deployment gas and hashes remeasured |
