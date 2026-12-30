@@ -30,8 +30,8 @@ describe("WorkshopBooking (T1-T10)", () => {
 
 
   it("T2: owner can grant credits and emits CreditsGranted", async () => {
-    const { contract, studentA } = await deployFixture();
-    await contract.write.grantCredits([studentA.account.address, 20n]);
+    const { contract, studentA, viem } = await deployFixture();
+await viem.assertions.emitWithArgs(contract.write.grantCredits([studentA.account.address, 20n]),contract,"CreditsGranted",[studentA.account.address, 20n]);
     assert.equal(await contract.read.credits([studentA.account.address]), 20n);
   });
 
