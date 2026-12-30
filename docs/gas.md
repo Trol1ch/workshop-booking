@@ -4,7 +4,7 @@
 - Compiler: `solc 0.8.39` (EVM target: `osaka`), local chainId `31337`
 
 ## D1 Trace (Baseline)
-- Deploy: `976673` gas (`0x5fbdb2315678afecb367f032d93f642f64180aa3`, tx `0x2b5b23aacd67cd81037f13ffb5a3a3247e40d2332e38e7316640ff89d76cfc08`)
+- Deploy: `976673` gas (`0x5fbdb2315678afecb367f032d93f642f64180aa3`, tx `0xbcfff18f03dd9b4d22ce8141b401d3c1b1c92922d3b9da5d319127e2e32ea257`)
 - `grantCredits(12)`: `48588` gas (`creditsA = 12`)
 - `book(2)`: `78649` gas (`seatsA = 2`, `totalBooked = 2`, `avail = 9`, `creditsA = 4`)
 - `cancel(1)`: `42026` gas (`seatsA = 1`, `totalBooked = 1`, `avail = 10`, `creditsA = 8`)

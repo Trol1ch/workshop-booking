@@ -1,0 +1,18 @@
+Intermediate test run (commit 9681b0e, 30 December 2026)
+
+  WorkshopBooking (T1-T10)
+    ✔ T1: deploys with expected capacity, unitPrice, and owner
+    ✔ T2: owner can grant credits and emits CreditsGranted
+    ✔ T3: non-owner cannot grant credits
+    ✔ T6: books seats, deducts credits, updates availableSeats
+    ✔ T7: reverts book when quantity is zero or credits are insufficient
+    ✔ T8: reverts book when exceeding available capacity
+    ✔ T9: cancels seats and refunds credits
+    ✔ T10: reverts cancel on zero quantity or more seats than booked
+8 passing (8 nodejs)
+
+Compiler error met while adding the state variables (29 December 2026)
+
+ParserError: Expected ';' but got 'constructor'
+  --> .\contracts\WorkshopBooking.sol:12:5
+Error HHE910: Compilation failed
