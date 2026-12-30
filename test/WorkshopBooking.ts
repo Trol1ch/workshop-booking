@@ -15,7 +15,7 @@ async function deployFixture() {
 
 describe("WorkshopBooking (T1-T10)", () => {
   it("T1: deploys with expected capacity, unitPrice, and owner", async () => {
-    const { contract, owner } = await deployFixture();
+    const { contract, owner, viem } = await deployFixture();
     assert.equal(await contract.read.capacity(), CAPACITY);
     assert.equal(await contract.read.unitPrice(), UNIT_PRICE);
     assert.equal(await contract.read.totalBooked(), 0n);
@@ -24,32 +24,25 @@ describe("WorkshopBooking (T1-T10)", () => {
       (await contract.read.owner()).toLowerCase(),
       owner.account.address.toLowerCase()
     );
-  });
-
-  it("T2: reverts deployment on zero capacity or zero unitPrice", async () => {
-    const { viem } = await deployFixture();
     await assert.rejects(() => viem.deployContract("WorkshopBooking", [0n, UNIT_PRICE]));
     await assert.rejects(() => viem.deployContract("WorkshopBooking", [CAPACITY, 0n]));
   });
 
-  it("T3: owner can grant credits and emits CreditsGranted", async () => {
+
+  it("T2: owner can grant credits and emits CreditsGranted", async () => {
     const { contract, studentA } = await deployFixture();
     await contract.write.grantCredits([studentA.account.address, 20n]);
     assert.equal(await contract.read.credits([studentA.account.address]), 20n);
   });
 
-  it("T4: non-owner cannot grant credits", async () => {
+  it("T3: non-owner cannot grant credits", async () => {
     const { contract, studentA, outsider } = await deployFixture();
     await assert.rejects(() =>
       contract.write.grantCredits([studentA.account.address, 10n], {
         account: outsider.account,
       })
     );
-  });
-
-  it("T5: reverts grantCredits on zero address or zero amount", async () => {
-    const { contract, studentA } = await deployFixture();
-    await assert.rejects(() =>
+await assert.rejects(() =>
       contract.write.grantCredits([
         "0x0000000000000000000000000000000000000000",
         10n,
